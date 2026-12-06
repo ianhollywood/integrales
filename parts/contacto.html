@@ -1,0 +1,69 @@
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">Atención Directa</span>
+        <h1>Solicitar cotización o evaluación técnica</h1>
+        <p>Compártenos los datos básicos de tu superficie y un especialista de IntegraLES se pondrá en contacto contigo.</p>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container contact-layout">
+        <div class="contact-info-panel">
+            <h3>Canales de contacto</h3>
+            <div class="gold-divider"></div>
+            <ul class="clean-list">
+                <li><strong>Teléfono directo:</strong> <a href="tel:+525500000000" class="link-gold">(55) 0000-0000</a></li>
+                <li><strong>WhatsApp comercial:</strong> <a href="https://wa.me/525500000000" target="_blank" rel="noopener" class="link-gold">Enviar mensaje por WhatsApp</a></li>
+                <li><strong>Correo electrónico:</strong> <a href="mailto:contacto@integrales.com.mx" class="link-gold">contacto@integrales.com.mx</a></li>
+                <li><strong>Horario de atención:</strong> Lunes a viernes de 8:30 a 18:30 hrs · Sábados de 9:00 a 14:00 hrs</li>
+                <li><strong>Zonas de servicio:</strong> Ciudad de México, Estado de México y corredores industriales del centro del país.</li>
+            </ul>
+        </div>
+
+        <form id="form-cotizacion" class="contact-form-panel">
+            <h3>Formulario de cotización</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Ing. Carlos Mendoza">
+                </div>
+                <div class="form-group">
+                    <label for="empresa">Empresa / Inmueble *</label>
+                    <input type="text" id="empresa" name="empresa" required placeholder="Nombre de la empresa">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono o WhatsApp *</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="55 0000 0000">
+                </div>
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación del proyecto *</label>
+                    <input type="text" id="ubicacion" name="ubicacion" required placeholder="Municipio / Alcaldía / Parque Industrial">
+                </div>
+                <div class="form-group full">
+                    <label for="servicio">Tipo de servicio requerido *</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="epoxico">Aplicación de pisos epóxicos</option>
+                        <option value="concreto">Recubrimientos para concreto (Poliuretano / Densificador)</option>
+                        <option value="pintura">Pintura industrial o comercial</option>
+                        <option value="preparacion">Preparación y reparación de superficies</option>
+                        <option value="senalizacion">Señalización y acabados especiales</option>
+                        <option value="evaluacion">No estoy seguro — Solicito visita de diagnóstico</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label for="descripcion">Descripción del proyecto (m² aproximados, uso del espacio, estado actual) *</label>
+                    <textarea id="descripcion" name="descripcion" rows="4" required placeholder="Describe brevemente el área, si es concreto nuevo o existente y el tipo de tráfico..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label for="adjuntos">Adjuntar fotos o plano de referencia (opcional)</label>
+                    <input type="file" id="adjuntos" name="adjuntos" multiple accept="image/*,.pdf">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-gold-solid">Enviar solicitud de cotización</button>
+            <p id="form-feedback" class="form-success" style="display:none;">
+                Solicitud registrada. Nuestro equipo técnico revisará los datos y te contactará a la brevedad.
+            </p>
+        </form>
+    </div>
+</section>
