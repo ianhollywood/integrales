@@ -86,3 +86,74 @@ document.addEventListener('DOMContentLoaded', async () => {
     const [vistaInicial, anclaInicial] = hashInicial.split('#');
     await navegar(vistaInicial || 'inicio', anclaInicial || null);
 });
+
+// Usamos DOMContentLoaded para asegurar que el HTML ya cargó antes de ejecutar el script
+document.addEventListener('DOMContentLoaded', function() {
+    
+    const fileInput = document.getElementById('adjuntos');
+    const fileNameDisplay = document.getElementById('file-name');
+
+    // Verificamos que los elementos existan para evitar errores en otras páginas
+    if (fileInput && fileNameDisplay) {
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                // Si es un solo archivo, pone el nombre. Si son varios, pone la cantidad.
+                const text = this.files.length === 1 
+                    ? this.files[0].name 
+                    : this.files.length + " archivos seleccionados";
+                fileNameDisplay.textContent = text;
+            } else {
+                fileNameDisplay.textContent = "Sin archivos seleccionados";
+            }
+        });
+    }
+});
+
+// 1. VALIDACIÓN DE CAMPOS (Solo letras en nombre, solo números en teléfono)
+document.addEventListener('input', function(event) {
+  if (event.target && event.target.id === 'nombre') {
+    const regexLetras = /[^a-zA-ZñÑáéíóúÁÉÍÓÚ\s]/g;
+    event.target.value = event.target.value.replace(regexLetras, '');
+  }
+
+  if (event.target && event.target.id === 'telefono') {
+    event.target.value = event.target.value.replace(/\D/g, '');
+  }
+});
+
+// 2. MOSTRAR NOMBRE DEL ARCHIVO
+window.actualizarNombreArchivo = function(input) {
+  const fileNameDisplay = document.getElementById('file-name');
+
+  if (!fileNameDisplay) {
+    console.error("No se encontró el elemento file-name");
+    return;
+  }
+
+  if (input.files && input.files.length > 0) {
+    if (input.files.length === 1) {
+      fileNameDisplay.textContent = `Archivo: ${input.files[0].name}`;
+    } else {
+      fileNameDisplay.textContent = `${input.files.length} archivos seleccionados`;
+    }
+  } else {
+    fileNameDisplay.textContent = 'Sin archivos seleccionados';
+  }
+}
+
+// 3. ENVÍO DEL FORMULARIO
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('form-cotizacion');
+  const feedback = document.getElementById('form-feedback');
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      console.log("Formulario enviado correctamente");
+      form.style.display = 'none';
+      if (feedback) {
+        feedback.style.display = 'block';
+      }
+    });
+  }
+});

@@ -985,3 +985,72 @@ h1, h2, h3, h4 {
 .header-cta .btn {
     white-space: nowrap;
 }
+
+.input-magnate {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #2c2c2c; /* Gris oscuro mate profesional */
+    color: #e0e0e0;            /* Texto blanco roto para evitar contraste agresivo */
+    border: 1px solid #444;    /* Borde sutil */
+    border-radius: 4px;        /* Bordes ligeramente suavizados, no redondeados */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    transition: all 0.3s ease; /* Transición suave para el foco */
+    outline: none;
+    box-sizing: border-box;    /* Para que el padding no agrande el input */
+}
+
+/* Efecto cuando el usuario hace clic para escribir */
+.input-magnate:focus {
+    background-color: #333;
+    border-color: #c5a059;     /* Un dorado tenue, muy estilo corporativo de lujo */
+    box-shadow: 0 0 8px rgba(197, 160, 89, 0.2);
+    color: #ffffff;
+}
+
+/* Estilo para el texto de ayuda (placeholder) */
+.input-magnate::placeholder {
+    color: #888;
+    font-style: italic;
+}
+/* Contenedor principal */
+.file-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #c5a059; /* El dorado de tu botón de arriba */
+    padding: 10px 20px;
+    border-radius: 4px;
+    color: #000; /* Texto negro para contraste sobre dorado */
+    font-weight: bold;
+}
+
+/* El botón "falso" que sí podemos estilizar */
+.custom-file-upload {
+    display: inline-block;
+    padding: 8px 16px;
+    cursor: pointer;
+    background-color: #2c2c2c; /* Gris oscuro magnate */
+    color: #c5a059;            /* Texto dorado */
+    border: 1px solid #000;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.custom-file-upload:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* OCULTAR el input real del navegador */
+.hidden-input {
+    display: none;
+}
+
+/* Estilo del texto que dice el nombre del archivo */
+#file-name {
+    font-size: 13px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}

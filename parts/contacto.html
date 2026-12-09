@@ -12,9 +12,9 @@
             <h3>Canales de contacto</h3>
             <div class="gold-divider"></div>
             <ul class="clean-list">
-                <li><strong>Teléfono directo:</strong> <a href="tel:+525500000000" class="link-gold">(55) 0000-0000</a></li>
-                <li><strong>WhatsApp comercial:</strong> <a href="https://wa.me/525500000000" target="_blank" rel="noopener" class="link-gold">Enviar mensaje por WhatsApp</a></li>
-                <li><strong>Correo electrónico:</strong> <a href="mailto:contacto@integrales.com.mx" class="link-gold">contacto@integrales.com.mx</a></li>
+                <li><strong>Teléfono directo:</strong> <a href="tel:+525623776382" class="link-gold">56-23-77-63-82</a></li>
+                <li><strong>WhatsApp comercial:</strong> <a href="https://wa.me/525623776382" target="_blank" rel="noopener" class="link-gold">Enviar mensaje por WhatsApp</a></li>
+                <li><strong>Correo electrónico:</strong> <a href="mailto:integrales.pisos@gmail.com" class="link-gold">integrales.pisos@gmail.com</a></li>
                 <li><strong>Horario de atención:</strong> Lunes a viernes de 8:30 a 18:30 hrs · Sábados de 9:00 a 14:00 hrs</li>
                 <li><strong>Zonas de servicio:</strong> Ciudad de México, Estado de México y corredores industriales del centro del país.</li>
             </ul>
@@ -25,23 +25,23 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label for="nombre">Nombre completo *</label>
-                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Ing. Carlos Mendoza">
+                    <input type="text" class="input-magnate" id="nombre" name="nombre" required placeholder="Ej. Ing. Carlos Mendoza">
                 </div>
                 <div class="form-group">
                     <label for="empresa">Empresa / Inmueble *</label>
-                    <input type="text" id="empresa" name="empresa" required placeholder="Nombre de la empresa">
+                    <input type="text" class="input-magnate" id="empresa" name="empresa" required placeholder="Nombre de la empresa">
                 </div>
                 <div class="form-group">
                     <label for="telefono">Teléfono o WhatsApp *</label>
-                    <input type="tel" id="telefono" name="telefono" required placeholder="55 0000 0000">
+                    <input type="tel" class="input-magnate" id="telefono" name="telefono" required placeholder="55 0000 0000">
                 </div>
                 <div class="form-group">
                     <label for="ubicacion">Ubicación del proyecto *</label>
-                    <input type="text" id="ubicacion" name="ubicacion" required placeholder="Municipio / Alcaldía / Parque Industrial">
+                    <input type="text" class="input-magnate" id="ubicacion" name="ubicacion" required placeholder="Municipio / Alcaldía / Parque Industrial">
                 </div>
                 <div class="form-group full">
                     <label for="servicio">Tipo de servicio requerido *</label>
-                    <select id="servicio" name="servicio" required>
+                    <select class="input-magnate" id="servicio" name="servicio" required>
                         <option value="">Selecciona una opción</option>
                         <option value="epoxico">Aplicación de pisos epóxicos</option>
                         <option value="concreto">Recubrimientos para concreto (Poliuretano / Densificador)</option>
@@ -53,13 +53,17 @@
                 </div>
                 <div class="form-group full">
                     <label for="descripcion">Descripción del proyecto (m² aproximados, uso del espacio, estado actual) *</label>
-                    <textarea id="descripcion" name="descripcion" rows="4" required placeholder="Describe brevemente el área, si es concreto nuevo o existente y el tipo de tráfico..."></textarea>
+                    <textarea id="descripcion" class="input-magnate "name="descripcion" rows="4" required placeholder="Describe brevemente el área, si es concreto nuevo o existente y el tipo de tráfico..."></textarea>
                 </div>
-                <div class="form-group full">
-                    <label for="adjuntos">Adjuntar fotos o plano de referencia (opcional)</label>
-                    <input type="file" id="adjuntos" name="adjuntos" multiple accept="image/*,.pdf">
-                </div>
+                <div class="file-upload-container">
+    <label for="adjuntos" class="custom-file-upload">
+        <span>Seleccionar Archivos</span>
+    </label>
+    <input type="file" id="adjuntos" name="adjuntos" multiple accept="image/*,.pdf" class="hidden-input" onchange="actualizarNombreArchivo(this)">
+    <span id="file-name">Sin archivos seleccionados</span>
+</div>
             </div>
+<br/>
             <button type="submit" class="btn btn-gold-solid">Enviar solicitud de cotización</button>
             <p id="form-feedback" class="form-success" style="display:none;">
                 Solicitud registrada. Nuestro equipo técnico revisará los datos y te contactará a la brevedad.
