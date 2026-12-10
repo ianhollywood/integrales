@@ -39,21 +39,8 @@ async function navegar(vista, ancla = null) {
         }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    inicializarEventosVista(clave);
-}
-
-function inicializarEventosVista(vista) {
-    if (vista === 'contacto') {
-        const form = document.getElementById('form-cotizacion');
-        const msg = document.getElementById('form-feedback');
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                msg.style.display = 'block';
-                form.reset();
-            });
-        }
-    }
+    
+    // SE ELIMINÓ LA LLAMADA A inicializarEventosVista PARA EVITAR EL BLOQUEO DEL FORMULARIO
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -87,17 +74,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     await navegar(vistaInicial || 'inicio', anclaInicial || null);
 });
 
-// Usamos DOMContentLoaded para asegurar que el HTML ya cargó antes de ejecutar el script
+// GESTIÓN DE ARCHIVOS Y NOMBRES
 document.addEventListener('DOMContentLoaded', function() {
-    
     const fileInput = document.getElementById('adjuntos');
     const fileNameDisplay = document.getElementById('file-name');
 
-    // Verificamos que los elementos existan para evitar errores en otras páginas
     if (fileInput && fileNameDisplay) {
         fileInput.addEventListener('change', function() {
             if (this.files && this.files.length > 0) {
-                // Si es un solo archivo, pone el nombre. Si son varios, pone la cantidad.
                 const text = this.files.length === 1 
                     ? this.files[0].name 
                     : this.files.length + " archivos seleccionados";
@@ -109,7 +93,20 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// 1. VALIDACIÓN DE CAMPOS (Solo letras en nombre, solo números en teléfono)
+window.actualizarNombreArchivo = function(input) {
+  const fileNameDisplay = document.getElementById('file-name');
+  if (!fileNameDisplay) return;
+
+  if (input.files && input.files.length > 0) {
+    fileNameDisplay.textContent = input.files.length === 1 
+        ? `Archivo: ${input.files[0].name}` 
+        : `${input.files.length} archivos seleccionados`;
+  } else {
+    fileNameDisplay.textContent = 'Sin archivos seleccionados';
+  }
+}
+
+// VALIDACIÓN DE CAMPOS
 document.addEventListener('input', function(event) {
   if (event.target && event.target.id === 'nombre') {
     const regexLetras = /[^a-zA-ZñÑáéíóúÁÉÍÓÚ\s]/g;
@@ -121,39 +118,62 @@ document.addEventListener('input', function(event) {
   }
 });
 
-// 2. MOSTRAR NOMBRE DEL ARCHIVO
-window.actualizarNombreArchivo = function(input) {
-  const fileNameDisplay = document.getElementById('file-name');
-
-  if (!fileNameDisplay) {
-    console.error("No se encontró el elemento file-name");
-    return;
-  }
-
-  if (input.files && input.files.length > 0) {
-    if (input.files.length === 1) {
-      fileNameDisplay.textContent = `Archivo: ${input.files[0].name}`;
-    } else {
-      fileNameDisplay.textContent = `${input.files.length} archivos seleccionados`;
-    }
-  } else {
-    fileNameDisplay.textContent = 'Sin archivos seleccionados';
-  }
-}
-
-// 3. ENVÍO DEL FORMULARIO
+// ENVÍO DEL FORMULARIO (MÉTODO AJAX PARA EVITAR REDIRECCIÓN)
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('form-cotizacion');
-  const feedback = document.getElementById('form-feedback');
+  const checkFormInterval = setInterval(() => {
+    const form = document.getElementById('form-cotizacion');
+    if (form) {
+      clearInterval(checkFormInterval);
+      
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault(); // <--- ESTO evita que la página se recargue o redireccione
 
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      console.log("Formulario enviado correctamente");
-      form.style.display = 'none';
-      if (feedback) {
-        feedback.style.display = 'block';
-      }
-    });
-  }
+        const btn = form.querySelector('button');
+        const feedback = document.getElementById('form-feedback');
+        
+        // Bloquear botón y mostrar estado de envío
+        if (btn) {
+            btn.textContent = "Enviando solicitud...";
+            btn.disabled = true;
+        }
+
+        // Recolectar datos del formulario (incluyendo archivos)
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("https://formspree.io/f/maejqpnk", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                // CASO ÉXITO: Limpiar formulario y mostrar mensaje
+                form.reset(); 
+                document.getElementById('file-name').textContent = "Sin archivos seleccionados";
+                
+                feedback.style.display = "block";
+                feedback.style.color = "#28a745"; // Color verde
+                feedback.textContent = "Solicitud registrada. Nuestro equipo técnico revisará los datos y te contactará a la brevedad.";
+            } else {
+                throw new Error('Error en el servidor');
+            }
+        } catch (error) {
+            // CASO ERROR: Mensaje de error y alternativa de WhatsApp
+            console.error('Error enviando formulario:', error);
+            feedback.style.display = "block";
+            feedback.style.color = "#dc3545"; // Color rojo
+            feedback.innerHTML = `Ocurrió un error ajeno al sitio web. Por favor, contáctanos directamente por <a href="https://wa.me/525623776382" target="_blank" style="color: inherit; font-weight: bold; text-decoration: underline;">WhatsApp aquí</a>.`;
+        } finally {
+            // Reactivar botón
+            if (btn) {
+                btn.textContent = "Enviar solicitud de cotización";
+                btn.disabled = false;
+            }
+        }
+      });
+    }
+  }, 500);
 });
